@@ -1,0 +1,292 @@
+*** Begin Patch
+*** Add File: .github/workflows/deploy-pages.yml
++name: Deploy Docusaurus (humanoid-robotics-ai-book)
++
++on:
++  push:
++    branches: ["main"]
++  workflow_dispatch:
++
++permissions:
++  contents: read
++  pages: write
++  id-token: write
++
++concurrency:
++  group: "pages"
++  cancel-in-progress: false
++
++jobs:
++  deploy:
++    environment:
++      name: github-pages
++      url: ${{ steps.deployment.outputs.page_url }}
++    runs-on: ubuntu-latest
++    steps:
++      - name: Checkout repository
++        uses: actions/checkout@v4
++
++      - name: Setup Node.js
++        uses: actions/setup-node@v4
++        with:
++          node-version: '20.x'
++          cache: 'npm'
++
++      - name: Install dependencies (subproject)
++        run: npm ci --prefix humanoid-robotics-ai-book
++
++      - name: Build Docusaurus site (subproject)
++        run: npm run build --prefix humanoid-robotics-ai-book
++
++      - name: Verify build output
++        run: |
++          ls -la humanoid-robotics-ai-book/build
++          test -d humanoid-robotics-ai-book/build
++
++      - name: Setup Pages
++        uses: actions/configure-pages@v5
++
++      - name: Upload Pages artifact
++        uses: actions/upload-pages-artifact@v3
++        with:
++          path: 'humanoid-robotics-ai-book/build'
++
++      - name: Deploy to GitHub Pages
++        id: deployment
++        uses: actions/deploy-pages@v4
++
+*** End Patch
+*** Begin Patch
+*** Update File: package.json
+@@
+   "browserslist": {
+     "production": [
+       ">0.5%",
+       "not dead",
+       "not op_mini all"
+     ],
+     "development": [
+       "last 3 chrome version",
+       "last 3 firefox version",
+       "last 5 safari version"
+     ]
+   },
+-  "engines": {
+-    "node": ">=18.0"
+-  }
++  "engines": {
++    "node": ">=20.0"
++  }
+ }
+*** End Patch
+*** Begin Patch
+*** Delete File: humanoid-robotics-ai-book/docusaurus.config.ts
+*** End Patch
+*** Begin Patch
+*** Add File: humanoid-robotics-ai-book/docusaurus.config.ts
++import {themes as prismThemes} from 'prism-react-renderer';
++import type {Config} from '@docusaurus/types';
++import type * as Preset from '@docusaurus/preset-classic';
++
++// NOTE: Update organizationName, projectName and url/baseUrl below to match your GitHub account/repo.
++// url should be "https://<your-username>.github.io"
++// baseUrl should be '/Physical_-AI_Humanoid_Book/' (leading and trailing slashes)
++
++const config: Config = {
++  title: 'Humanoid Robotics & AI Book',
++  tagline: 'Physical AI / Humanoid Robotics',
++  favicon: 'img/favicon.ico',
++
++  // Future flags for compatibility
++  future: {
++    v4: true,
++  },
++
++  // Production URL of your site:
++  url: 'https://sabzsals.github.io',
++  // This is the pathname where the site is served. Must start and end with '/'.
++  baseUrl: '/Physical_-AI_Humanoid_Book/',
++
++  // GitHub pages deployment config.
++  organizationName: 'Sabzsals', // your GitHub username or org
++  projectName: 'Physical_-AI_Humanoid_Book', // repo name
++
++  // tolerate broken links while iterating; change to 'throw' when everything is fixed
++  onBrokenLinks: 'warn',
++  onBrokenMarkdownLinks: 'warn',
++
++  i18n: {
++    defaultLocale: 'en',
++    locales: ['en'],
++  },
++
++  presets: [
++    [
++      'classic',
++      {
++        docs: {
++          sidebarPath: require.resolve('./sidebars.ts'),
++          editUrl:
++            'https://github.com/Sabzsals/Physical_-AI_Humanoid_Book/tree/main/humanoid-robotics-ai-book/',
++        },
++        blog: {
++          showReadingTime: true,
++          feedOptions: {
++            type: ['rss', 'atom'],
++            xslt: true,
++          },
++          editUrl:
++            'https://github.com/Sabzsals/Physical_-AI_Humanoid_Book/tree/main/humanoid-robotics-ai-book/',
++          onInlineTags: 'warn',
++          onInlineAuthors: 'warn',
++          onUntruncatedBlogPosts: 'warn',
++        },
++        theme: {
++          // Must use require.resolve so bundler can resolve it
++          customCss: require.resolve('./src/css/custom.css'),
++        },
++      } satisfies Preset.Options,
++    ],
++  ],
++
++  themeConfig: {
++    image: 'img/docusaurus-social-card.jpg',
++    colorMode: {
++      respectPrefersColorScheme: true,
++    },
++    navbar: {
++      title: 'Humanoid Robotics & AI',
++      logo: {
++        alt: 'Site Logo',
++        src: 'img/logo.svg',
++      },
++      items: [
++        {
++          type: 'docSidebar',
++          sidebarId: 'tutorialSidebar',
++          position: 'left',
++          label: 'Tutorial',
++        },
++        {to: '/blog', label: 'Blog', position: 'left'},
++        {
++          href: 'https://github.com/Sabzsals/Physical_-AI_Humanoid_Book',
++          label: 'GitHub',
++          position: 'right',
++        },
++      ],
++    },
++    footer: {
++      style: 'dark',
++      links: [
++        {
++          title: 'Docs',
++          items: [
++            {
++              label: 'Tutorial',
++              to: '/docs/intro',
++            },
++          ],
++        },
++        {
++          title: 'Community',
++          items: [
++            {
++              label: 'Stack Overflow',
++              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
++            },
++            {
++              label: 'Discord',
++              href: 'https://discordapp.com/invite/docusaurus',
++            },
++            {
++              label: 'X',
++              href: 'https://x.com/docusaurus',
++            },
++          ],
++        },
++        {
++          title: 'More',
++          items: [
++            {
++              label: 'Blog',
++              to: '/blog',
++            },
++            {
++              label: 'GitHub',
++              href: 'https://github.com/Sabzsals/Physical_-AI_Humanoid_Book',
++            },
++          ],
++        },
++      ],
++      copyright: `Copyright © ${new Date().getFullYear()} Sabzsals. Built with Docusaurus.`,
++    },
++    prism: {
++      theme: prismThemes.github,
++      darkTheme: prismThemes.dracula,
++    },
++  } satisfies Preset.ThemeConfig,
++};
++
++export default config;
++
+*** End Patch
+*** Begin Patch
+*** Delete File: humanoid-robotics-ai-book/package.json
+*** End Patch
+*** Begin Patch
+*** Add File: humanoid-robotics-ai-book/package.json
++{
++  "name": "humanoid-robotics-ai-book",
++  "version": "0.0.0",
++  "private": true,
++  "scripts": {
++    "docusaurus": "docusaurus",
++    "start": "docusaurus start",
++    "build": "docusaurus build",
++    "swizzle": "docusaurus swizzle",
++    "deploy": "docusaurus deploy",
++    "clear": "docusaurus clear",
++    "serve": "docusaurus serve",
++    "write-translations": "docusaurus write-translations",
++    "write-heading-ids": "docusaurus write-heading-ids",
++    "typecheck": "tsc"
++  },
++  "dependencies": {
++    "@docusaurus/core": "3.9.2",
++    "@docusaurus/preset-classic": "3.9.2",
++    "@mdx-js/react": "^3.0.0",
++    "clsx": "^2.0.0",
++    "prism-react-renderer": "^2.3.0",
++    "react": "^18.2.0",
++    "react-dom": "^18.2.0"
++  },
++  "devDependencies": {
++    "@docusaurus/module-type-aliases": "3.9.2",
++    "@docusaurus/tsconfig": "3.9.2",
++    "@docusaurus/types": "3.9.2",
++    "typescript": "~5.6.2"
++  },
++  "browserslist": {
++    "production": [
++      ">0.5%",
++      "not dead",
++      "not op_mini all"
++    ],
++    "development": [
++      "last 3 chrome version",
++      "last 3 firefox version",
++      "last 5 safari version"
++    ]
++  },
++  "engines": {
++    "node": ">=20.0"
++  }
++}
++
+*** End Patch
+*** Begin Patch
+*** Add File: humanoid-robotics-ai-book/src/css/custom.css
++:root {}
++
+*** End Patch
+*** End Patch
