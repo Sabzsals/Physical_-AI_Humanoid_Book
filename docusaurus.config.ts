@@ -32,18 +32,27 @@ const config: Config = {
     [
       'classic',
       {
-        docs: {
+         docs: {
           sidebarPath: './sidebars.ts',
+          // Please change this to your repo.
+          // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/CHANGE_ME/CHANGE_ME/tree/main/',
+            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
         blog: {
           showReadingTime: true,
+          feedOptions: {
+            type: ['rss', 'atom'],
+            xslt: true,
+          },
+          // Please change this to your repo.
+          // Remove this to remove the "edit this page" links.
+          editUrl:
+            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
           onUntruncatedBlogPosts: 'warn',
-          editUrl:
-            'https://github.com/CHANGE_ME/CHANGE_ME/tree/main/',
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -63,16 +72,16 @@ const config: Config = {
         alt: 'Robotics Logo',
         src: 'img/logo.svg',
       },
-      items: [
+     items: [
         {
           type: 'docSidebar',
           sidebarId: 'tutorialSidebar',
           position: 'left',
-          label: 'Book',
+          label: 'Tutorial',
         },
-        { to: '/blog', label: 'Blog', position: 'left' },
+        {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/CHANGE_ME/CHANGE_ME',
+          href: 'https://github.com/facebook/docusaurus',
           label: 'GitHub',
           position: 'right',
         },
