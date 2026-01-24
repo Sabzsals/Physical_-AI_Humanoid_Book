@@ -13,7 +13,7 @@ const config: Config = {
 
   // ✅ REQUIRED FOR DEPLOYMENT
   url: 'https://sabzsals.github.io/',          // GitHub username/org
-  baseUrl: 'Physical_-AI_Humanoid_Book/humanoid-robotics-ai-book',                      // Repo name
+  baseUrl: '/Physical_-AI_Humanoid_Book/humanoid-robotics-ai-book/',                   // Repo name (should start with /)
 
   organizationName: 'SABZSALS',               // GitHub username/org
   projectName: 'Physical_-AI_Humanoid_Book',                    // Repo name
@@ -37,7 +37,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+            'https://github.com/SABZSALS/Physical_-AI_Humanoid_Book/tree/main/packages/humanoid-robotics-ai-book/',
         },
         blog: {
           showReadingTime: true,
@@ -48,7 +48,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+            'https://github.com/SABZSALS/Physical_-AI_Humanoid_Book/tree/main/packages/humanoid-robotics-ai-book/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -81,7 +81,7 @@ const config: Config = {
         },
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://github.com/SABZSALS/Physical_-AI_Humanoid_Book',
           label: 'GitHub',
           position: 'right',
         },
